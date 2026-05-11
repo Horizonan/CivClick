@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Civilization Clicker - Berries</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background: #f5f1e6;
+      }
+
+      .card {
+        text-align: center;
+        padding: 2rem;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      #berries {
+        font-size: 2rem;
+        margin: 1rem 0;
+      }
+
+      button {
+        padding: 0.75rem 1.2rem;
+        font-size: 1rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: #8f4d2e;
+        color: #fff;
+      }
+
+      button:hover {
+        background: #7a3f24;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Civilization Clicker</h1>
+      <p>Berries collected:</p>
+      <div id="berries">0</div>
+      <button id="gatherBtn">Gather Berry (+1)</button>
+    </div>
+
+    <script>
+      const storageKey = "civclick_berries";
+      const berriesDisplay = document.getElementById("berries");
+      const gatherBtn = document.getElementById("gatherBtn");
+
+      let berries = Number(localStorage.getItem(storageKey)) || 0;
+      berriesDisplay.textContent = berries;
+
+      gatherBtn.addEventListener("click", () => {
+        berries += 1;
+        berriesDisplay.textContent = berries;
+        localStorage.setItem(storageKey, String(berries));
+      });
+    </script>
+  </body>
+</html>
